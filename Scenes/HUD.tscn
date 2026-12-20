@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dcmg6hfno8ija"]
+
+[ext_resource type="Script" uid="uid://d2srem3m2065w" path="res://Script/HUD.gd" id="1_sd512"]
+[ext_resource type="Script" uid="uid://j326sdcrjd5p" path="res://Script/statbar.gd" id="2_jo1ms"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=735087889]
+script = ExtResource("1_sd512")
+
+[node name="HealthBar" type="Control" parent="." unique_id=1759060537]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 30.0
+script = ExtResource("2_jo1ms")
+
+[node name="DashBar" type="Control" parent="." unique_id=1947951674]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 33.0
+offset_right = 61.0
+offset_bottom = 53.0
+script = ExtResource("2_jo1ms")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1019572388]
+offset_left = 406.0
+offset_top = 280.0
+offset_right = 670.0
+offset_bottom = 382.0

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ck4ll7oe2jels"]
+
+[ext_resource type="PackedScene" uid="uid://deuflnshr3ud0" path="res://Scenes/EmenyBase.tscn" id="1_ny8mg"]
+[ext_resource type="Script" uid="uid://bx1lld6rn3xiq" path="res://Script/skitterlingenemy.gd" id="2_ny8mg"]
+[ext_resource type="Texture2D" uid="uid://defil8w1h0amm" path="res://Assets/Assets/Tiles/tile_0120.png" id="3_ny8mg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ny8mg"]
+resource_local_to_scene = true
+size = Vector2(11, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1gnf"]
+resource_local_to_scene = true
+size = Vector2(13, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jdaoo"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="Gradient_th3cb"]
+offsets = PackedFloat32Array(0.5903614, 1)
+colors = PackedColorArray(0.97849244, 0.9779369, 0.9764218, 1, 1, 1, 1, 0.011764706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xctiw"]
+gradient = SubResource("Gradient_th3cb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="SkitterlingEnemy" unique_id=1693747364 instance=ExtResource("1_ny8mg")]
+script = ExtResource("2_ny8mg")
+attack_range = 28.0
+attack_cooldown = 0.6
+attack_active_time = 0.1
+recovery_time = 0.6
+telegraph_time = 0.18
+weave_amount = 0.45
+
+[node name="Sprite2D" parent="." index="0" unique_id=1973981866]
+texture = ExtResource("3_ny8mg")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1355630952]
+shape = SubResource("RectangleShape2D_ny8mg")
+
+[node name="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1848300857) index="0" unique_id=76694737]
+shape = SubResource("RectangleShape2D_r1gnf")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(156406789) index="0" unique_id=1007519508]
+shape = SubResource("CircleShape2D_jdaoo")
+
+[node name="Telegraph" parent="." index="5" unique_id=851020654]
+texture = SubResource("GradientTexture2D_xctiw")

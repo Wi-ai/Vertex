@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bniu23cdnnvc3"]
+
+[ext_resource type="Script" uid="uid://ca6wkdayq3cv0" path="res://Script/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://cghfo48xt24ri" path="res://Assets/Assets/Tiles/tile_0096.png" id="2_6t5aa"]
+[ext_resource type="Script" uid="uid://dl6vqqaabagko" path="res://Script/weaponcontroller.gd" id="3_3smsa"]
+[ext_resource type="Texture2D" uid="uid://c5crvkkvdrcxh" path="res://Assets/Assets/Tiles/tile_0105.png" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://d0g8lnds5jk3e" path="res://Script/hitboxcomponent.gd" id="4_fkybt"]
+[ext_resource type="Script" uid="uid://56s13y5nj485" path="res://Script/hurtboxcomponent.gd" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://bx2p2mjoklahq" path="res://Script/healthcomponent.gd" id="6_x3wgy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_glmhx"]
+radius = 4.0
+height = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e2ev"]
+size = Vector2(17, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glmhx"]
+size = Vector2(12, 15)
+
+[node name="player" type="CharacterBody2D" unique_id=295414245 groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_cvnsp")
+dash_cooldown = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1971963221]
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390707379]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_glmhx")
+
+[node name="WeaponPivot" type="Node2D" parent="." unique_id=693364154]
+script = ExtResource("3_3smsa")
+
+[node name="WeaponSprite" type="Sprite2D" parent="WeaponPivot" unique_id=995017262]
+position = Vector2(17.035088, 1.5942035)
+rotation = 1.5707964
+scale = Vector2(0.8007246, 0.87938595)
+texture = ExtResource("3_6t5aa")
+
+[node name="AttackHitbox" type="Area2D" parent="WeaponPivot" unique_id=1398392928]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://d0g8lnds5jk3e"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/AttackHitbox" unique_id=824731629]
+position = Vector2(16.5, 1.5)
+shape = SubResource("RectangleShape2D_1e2ev")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1882633210]
+collision_layer = 8
+collision_mask = 65
+script = ExtResource("4_vgqql")
+metadata/_custom_type_script = "uid://56s13y5nj485"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=417607115]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_glmhx")
+
+[node name="Health" type="Node" parent="." unique_id=2099090730]
+script = ExtResource("6_x3wgy")
+metadata/_custom_type_script = "uid://bx2p2mjoklahq"

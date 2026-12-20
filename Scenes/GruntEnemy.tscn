@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bl274xs2clyu1"]
+
+[ext_resource type="PackedScene" uid="uid://deuflnshr3ud0" path="res://Scenes/EmenyBase.tscn" id="1_n6dq6"]
+[ext_resource type="Script" uid="uid://d03w2ecgcuf45" path="res://Script/gruntenemy.gd" id="2_vcju3"]
+[ext_resource type="Texture2D" uid="uid://bklfthf0i1n15" path="res://Assets/Assets/Tiles/tile_0108.png" id="3_54og0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h8klo"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vult0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m7170"]
+radius = 18.0
+
+[node name="GruntEnemy" unique_id=1693747364 instance=ExtResource("1_n6dq6")]
+script = ExtResource("2_vcju3")
+attack_range = 45.0
+attack_cooldown = 1.1
+attack_active_time = 0.14
+recovery_time = 0.45
+telegraph_time = 0.35
+
+[node name="Sprite2D" parent="." index="0" unique_id=1973981866]
+texture = ExtResource("3_54og0")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1355630952]
+shape = SubResource("CircleShape2D_h8klo")
+
+[node name="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1848300857) index="0" unique_id=76694737]
+shape = SubResource("CircleShape2D_vult0")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(156406789) index="0" unique_id=1007519508]
+shape = SubResource("CircleShape2D_m7170")

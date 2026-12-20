@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bddbqrxohgiqh"]
+
+[ext_resource type="Texture2D" uid="uid://mrjj5tyg5jsn" path="res://Assets/Assets/Tiles/tile_0082.png" id="1_5d6mj"]
+[ext_resource type="Script" uid="uid://bx2p2mjoklahq" path="res://Script/healthcomponent.gd" id="2_s0uyp"]
+[ext_resource type="Script" uid="uid://56s13y5nj485" path="res://Script/hurtboxcomponent.gd" id="3_s0uyp"]
+[ext_resource type="Script" uid="uid://d0g8lnds5jk3e" path="res://Script/hitboxcomponent.gd" id="4_2tnuu"]
+[ext_resource type="Texture2D" uid="uid://c5crvkkvdrcxh" path="res://Assets/Assets/Tiles/tile_0105.png" id="5_5uy75"]
+
+[sub_resource type="GDScript" id="GDScript_1e2ev"]
+script/source = "extends CharacterBody2D
+
+@onready var health: HealthComponent = $Health
+const KNOCKBACK_DECAY := 900.0
+const KNOCKBACK_TAKEN := 1.0
+
+var _knockback := Vector2.ZERO
+func _ready() -> void:
+	health.died.connect(_on_health_died)
+	
+func _physics_process(delta: float) -> void:
+		velocity = _knockback
+		_knockback = _knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+		move_and_slide()
+func _on_health_died() -> void:
+	queue_free()
+func apply_knockback(dir: Vector2, force: float) -> void:
+	_knockback = dir.normalized() * force * KNOCKBACK_TAKEN
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_glmhx"]
+radius = 7.0
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1e2ev"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glmhx"]
+size = Vector2(19.25, 15)
+
+[node name="Dummy" type="CharacterBody2D" unique_id=1693747364]
+script = SubResource("GDScript_1e2ev")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973981866]
+texture = ExtResource("1_5d6mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355630952]
+shape = SubResource("CapsuleShape2D_glmhx")
+
+[node name="Health" type="Node" parent="." unique_id=1748300004]
+script = ExtResource("2_s0uyp")
+metadata/_custom_type_script = "uid://bx2p2mjoklahq"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1848300857]
+collision_layer = 17
+collision_mask = 32
+script = ExtResource("3_s0uyp")
+metadata/_custom_type_script = "uid://56s13y5nj485"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=76694737]
+shape = SubResource("CapsuleShape2D_1e2ev")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=156406789]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("4_2tnuu")
+hit_once_per_attack = false
+metadata/_custom_type_script = "uid://d0g8lnds5jk3e"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1007519508]
+position = Vector2(21.375, 0.5)
+shape = SubResource("RectangleShape2D_glmhx")
+
+[node name="Tile0105" type="Sprite2D" parent="." unique_id=1609709876]
+position = Vector2(21, 1)
+rotation = 1.5707964
+texture = ExtResource("5_5uy75")

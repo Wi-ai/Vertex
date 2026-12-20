@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://btwa4ct6m6gf5"]
+
+[sub_resource type="GDScript" id="GDScript_glmhx"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is PlayerController and body.hurtbox.invulnerable:
+		return
+	print(\"HIT\")
+	$\"../Camera2D\".add_trauma(1.2)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glmhx"]
+
+[node name="Hazard" type="Area2D" unique_id=1088190865]
+collision_layer = 0
+collision_mask = 2
+script = SubResource("GDScript_glmhx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1505431268]
+shape = SubResource("RectangleShape2D_glmhx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1200401987]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 9.0

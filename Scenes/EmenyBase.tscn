@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://deuflnshr3ud0"]
+
+[ext_resource type="Texture2D" uid="uid://mrjj5tyg5jsn" path="res://Assets/Assets/Tiles/tile_0082.png" id="1_th3cb"]
+[ext_resource type="Script" uid="uid://co60wxu18dxhk" path="res://Script/enemybase.gd" id="1_vult0"]
+[ext_resource type="Script" uid="uid://bx2p2mjoklahq" path="res://Script/healthcomponent.gd" id="2_vult0"]
+[ext_resource type="Script" uid="uid://56s13y5nj485" path="res://Script/hurtboxcomponent.gd" id="3_h8klo"]
+[ext_resource type="Script" uid="uid://d0g8lnds5jk3e" path="res://Script/hitboxcomponent.gd" id="4_m7170"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8klo"]
+resource_local_to_scene = true
+size = Vector2(11, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vult0"]
+resource_local_to_scene = true
+size = Vector2(13, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_th3cb"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="Gradient_th3cb"]
+offsets = PackedFloat32Array(0.5903614, 1)
+colors = PackedColorArray(0.97849244, 0.9779369, 0.9764218, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_th3cb"]
+gradient = SubResource("Gradient_th3cb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=1693747364 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_vult0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973981866]
+texture = ExtResource("1_th3cb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355630952]
+shape = SubResource("RectangleShape2D_h8klo")
+
+[node name="Health" type="Node" parent="." unique_id=1748300004]
+script = ExtResource("2_vult0")
+metadata/_custom_type_script = "uid://bx2p2mjoklahq"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1848300857]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("3_h8klo")
+metadata/_custom_type_script = "uid://56s13y5nj485"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=76694737]
+shape = SubResource("RectangleShape2D_vult0")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=156406789]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("4_m7170")
+hit_once_per_attack = false
+metadata/_custom_type_script = "uid://d0g8lnds5jk3e"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1007519508]
+shape = SubResource("CircleShape2D_th3cb")
+
+[node name="Telegraph" type="Sprite2D" parent="." unique_id=851020654]
+visible = false
+scale = Vector2(0.6, 0.6)
+texture = SubResource("GradientTexture2D_th3cb")

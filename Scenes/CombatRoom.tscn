@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cl58atvodsxgq"]
+
+[ext_resource type="PackedScene" uid="uid://bniu23cdnnvc3" path="res://Scenes/player.tscn" id="1_nl0ey"]
+[ext_resource type="Script" uid="uid://bf0ysju70r3o2" path="res://Script/roomcontroller.gd" id="1_qhs6v"]
+[ext_resource type="Script" uid="uid://bd372ws7tkf3x" path="res://Script/playercamera.gd" id="2_qhs6v"]
+[ext_resource type="PackedScene" uid="uid://dcmg6hfno8ija" path="res://Scenes/HUD.tscn" id="4_qhs6v"]
+
+[node name="CombatRoom" type="Node2D" unique_id=1284263474]
+script = ExtResource("1_qhs6v")
+
+[node name="player" parent="." unique_id=295414245 instance=ExtResource("1_nl0ey")]
+position = Vector2(40, 60)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1563185044]
+position = Vector2(40, 63)
+zoom = Vector2(4, 4)
+script = ExtResource("2_qhs6v")
+target_path = NodePath("../player")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=267114243]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1992599456 groups=["projectiles"]]
+
+[node name="Pickups" type="Node2D" parent="." unique_id=1351738690 groups=["pickups"]]
+
+[node name="CanvasLayer" parent="." unique_id=735087889 instance=ExtResource("4_qhs6v")]

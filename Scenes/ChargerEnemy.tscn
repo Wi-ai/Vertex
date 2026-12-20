@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b0tgpsvynosi7"]
+
+[ext_resource type="PackedScene" uid="uid://deuflnshr3ud0" path="res://Scenes/EmenyBase.tscn" id="1_ehmhi"]
+[ext_resource type="Script" uid="uid://b7m0v5v4q1dru" path="res://Script/changerenemy.gd" id="2_xctiw"]
+[ext_resource type="Texture2D" uid="uid://8ne6el4lb015" path="res://Assets/Assets/Tiles/tile_0110.png" id="3_xctiw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jf2li"]
+resource_local_to_scene = true
+size = Vector2(11, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nx7pv"]
+resource_local_to_scene = true
+size = Vector2(13, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ucqou"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="Gradient_th3cb"]
+offsets = PackedFloat32Array(0.5903614, 1)
+colors = PackedColorArray(0.97849244, 0.9779369, 0.9764218, 1, 1, 1, 1, 0.9764706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xctiw"]
+gradient = SubResource("Gradient_th3cb")
+
+[node name="ChargerEnemy" unique_id=1693747364 instance=ExtResource("1_ehmhi")]
+script = ExtResource("2_xctiw")
+charge_speed = 340.0
+charge_range = 180.0
+cooldown = 1.8
+windup_time = 0.5
+charge_time = 0.45
+recovery_time = 0.6
+
+[node name="Sprite2D" parent="." index="0" unique_id=1973981866]
+texture = ExtResource("3_xctiw")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1355630952]
+shape = SubResource("RectangleShape2D_jf2li")
+
+[node name="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1848300857) index="0" unique_id=76694737]
+shape = SubResource("RectangleShape2D_nx7pv")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(156406789) index="0" unique_id=1007519508]
+shape = SubResource("CircleShape2D_ucqou")
+
+[node name="Telegraph" parent="." index="5" unique_id=851020654]
+texture = SubResource("GradientTexture2D_xctiw")

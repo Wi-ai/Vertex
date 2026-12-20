@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bolje0ue81e4m"]
+
+[ext_resource type="PackedScene" uid="uid://deuflnshr3ud0" path="res://Scenes/EmenyBase.tscn" id="1_nqre6"]
+[ext_resource type="Script" uid="uid://cyeubkkn66e4f" path="res://Script/bruteenemy.gd" id="2_nqre6"]
+[ext_resource type="Texture2D" uid="uid://0nlnaiwlsw7p" path="res://Assets/Assets/Tiles/tile_0086.png" id="3_nqre6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqre6"]
+resource_local_to_scene = true
+size = Vector2(11, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ns7v7"]
+resource_local_to_scene = true
+size = Vector2(13, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ykn6i"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="Gradient_th3cb"]
+offsets = PackedFloat32Array(0.5903614, 1)
+colors = PackedColorArray(0.97849244, 0.9779369, 0.9764218, 1, 1, 1, 1, 0.007843138)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xctiw"]
+gradient = SubResource("Gradient_th3cb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BruteEnemy" unique_id=1693747364 instance=ExtResource("1_nqre6")]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("2_nqre6")
+attack_range = 55.0
+attack_cooldown = 1.6
+attack_active_time = 0.2
+recovery_time = 0.6
+telegraph_time = 0.6
+
+[node name="Sprite2D" parent="." index="0" unique_id=1973981866]
+texture = ExtResource("3_nqre6")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1355630952]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_nqre6")
+
+[node name="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1848300857) index="0" unique_id=76694737]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ns7v7")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(156406789) index="0" unique_id=1007519508]
+shape = SubResource("CircleShape2D_ykn6i")
+
+[node name="Telegraph" parent="." index="5" unique_id=851020654]
+texture = SubResource("GradientTexture2D_xctiw")

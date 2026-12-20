@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjb2if3x35vdd"]
+
+[ext_resource type="PackedScene" uid="uid://bniu23cdnnvc3" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bd372ws7tkf3x" path="res://Script/playercamera.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b0tgpsvynosi7" path="res://Scenes/ChargerEnemy.tscn" id="3_8gbba"]
+
+[node name="main" type="Node2D" unique_id=1284263474]
+
+[node name="player" parent="." unique_id=295414245 instance=ExtResource("1_jjgbg")]
+position = Vector2(40, 60)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1563185044]
+position = Vector2(40, 63)
+zoom = Vector2(4, 4)
+script = ExtResource("2_8gbba")
+target_path = NodePath("../player")
+
+[node name="ChargerEnemy" parent="." unique_id=1693747364 instance=ExtResource("3_8gbba")]
+position = Vector2(-49.152847, 24.899937)

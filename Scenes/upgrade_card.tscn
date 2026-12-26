@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dnyogixi5mj00"]
+
+[ext_resource type="Script" uid="uid://dtw34qj7ny6fv" path="res://Script/upgrade_card.gd" id="1_7wruj"]
+
+[node name="UpgradeCard" type="PanelContainer" unique_id=1153317456]
+custom_minimum_size = Vector2(224, 268)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7wruj")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=546147894]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox" unique_id=2121477842]
+layout_mode = 2
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desc" type="Label" parent="VBox" unique_id=1334966933]
+layout_mode = 2
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Choose" type="Button" parent="VBox" unique_id=686328691]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Choose"

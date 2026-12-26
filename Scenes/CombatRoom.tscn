@@ -2,18 +2,41 @@
 
 [ext_resource type="PackedScene" uid="uid://bniu23cdnnvc3" path="res://Scenes/player.tscn" id="1_nl0ey"]
 [ext_resource type="Script" uid="uid://bf0ysju70r3o2" path="res://Script/roomcontroller.gd" id="1_qhs6v"]
+[ext_resource type="Script" uid="uid://8k60f3ng4ols" path="res://Script/UpgradeManager.gd" id="2_ewei2"]
 [ext_resource type="Script" uid="uid://bd372ws7tkf3x" path="res://Script/playercamera.gd" id="2_qhs6v"]
 [ext_resource type="PackedScene" uid="uid://dcmg6hfno8ija" path="res://Scenes/HUD.tscn" id="4_qhs6v"]
+[ext_resource type="Script" uid="uid://bagk2ubvxwvjd" path="res://Script/Dungeon.gd" id="5_uhcli"]
+
+[sub_resource type="Environment" id="Environment_glmhx"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.05
+glow_hdr_threshold = 1.15
 
 [node name="CombatRoom" type="Node2D" unique_id=1284263474]
+y_sort_enabled = true
 script = ExtResource("1_qhs6v")
 
+[node name="Upgrades" type="Node" parent="." unique_id=335953035]
+script = ExtResource("2_ewei2")
+metadata/_custom_type_script = "uid://8k60f3ng4ols"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1385593094]
+environment = SubResource("Environment_glmhx")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1051563399]
+color = Color(0.64995646, 0.642951, 0.7490225, 1)
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1694292269]
+script = ExtResource("5_uhcli")
+
 [node name="player" parent="." unique_id=295414245 instance=ExtResource("1_nl0ey")]
-position = Vector2(40, 60)
+position = Vector2(272, 189)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1563185044]
-position = Vector2(40, 63)
-zoom = Vector2(4, 4)
+position = Vector2(272, 192)
+zoom = Vector2(3, 3)
 script = ExtResource("2_qhs6v")
 target_path = NodePath("../player")
 
@@ -23,4 +46,4 @@ target_path = NodePath("../player")
 
 [node name="Pickups" type="Node2D" parent="." unique_id=1351738690 groups=["pickups"]]
 
-[node name="CanvasLayer" parent="." unique_id=735087889 instance=ExtResource("4_qhs6v")]
+[node name="HUD" parent="." unique_id=735087889 instance=ExtResource("4_qhs6v")]

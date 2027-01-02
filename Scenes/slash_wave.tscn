@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bgvsi2l1ph5er"]
+
+[ext_resource type="Texture2D" uid="uid://dgc4f21ydqk2m" path="res://Assets/Assets/Tiles/tile_0129.png" id="1_2xg1x"]
+[ext_resource type="Script" uid="uid://cfsk8mbt1jjbb" path="res://Script/slash_wave.gd" id="1_sy6ch"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_glmhx"]
+
+[node name="SlashWave" type="Area2D" unique_id=1332602248 groups=["hitbox"]]
+collision_layer = 32
+script = ExtResource("1_sy6ch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1901720406]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_glmhx")
+
+[node name="Tile0129" type="Sprite2D" parent="." unique_id=954712829]
+rotation = 1.5707964
+scale = Vector2(2.167036, 0.76060796)
+texture = ExtResource("1_2xg1x")

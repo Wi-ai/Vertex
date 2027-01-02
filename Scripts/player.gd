@@ -1,6 +1,9 @@
 class_name PlayerController
 extends CharacterBody2D
 
+signal stats_changed
+signal corruption_changed(value: float, maxinum: float)
+
 @onready var hurtbox: HurtboxComponent = $Hurtbox
 @export var move_speed: float = 180.0
 @onready var sprite_2d: Sprite2D = $WeaponPivot/WeaponSprite
@@ -10,28 +13,51 @@ extends CharacterBody2D
 @onready var health: HealthComponent = $Health
 
 
-
-
-var _last_good_pos := Vector2.ZERO
-
 @export var dash_speed: float = 520.0
 @export var dash_duration: float = 0.14
+@export var dash_cooldown: float = 0.6
+@export var max_corruption: float = 100.0
 
+var _last_good_pos := Vector2.ZERO
 var _is_dashing := false
 var _dash_timer := 0.0
 var _dash_dir := Vector2.RIGHT
-@export var dash_cooldown: float = 0.6
-
 var _dash_cd_timer := 0.0
-
 var _base_sprite_scale := Vector2.ONE
 var _bob_time := 0.0
+var _knockback := Vector2.ZERO
+var _last_tier := "Stable"
+
+var corruption: float = 0.0
+var quick_bonus_damage: float = 0.0
+var heavy_bonus_damage: float = 0.0
+var move_speed_mult: float = 1.0
+var attack_cooldown_mult: float = 1.0
+var glass_damage_mult: float = 1.0
+var glass_taken_mult: float = 1.0
+var burn_dps: float = 0.0          # Ember Brand: damage over time
+var chill_factor: float = 0.0       # Frust bite: slow on hit (0..0.85)
+var chain_count: int = 0           # Storm Coil: hit arcs to N neardy enemies
+var execute_threshold: float = 0.0 # Reaper's Mark: instakill below this HP ratio
+var echo_level: int = 0            # Echo Blade: each swing throws a slash wave
+var whirlwind: bool = false        # Maelstrom: Heavy becomes a 360 spin
+var twin_strike: bool = false      # Twin Fang: every hit strikes twice
+var syn_plasme: bool = false       # chain bolts also ignite
+var syn_glocial: bool = false      # slash waves chill hard
+var syn_cyclone: bool = false      # whirlwind also throws waves outward
+var syn_harvest: bool = false      # execute threshold boosted
+
 const KNOCKBACK_DECAY := 1700.0
 const KNOCKBACK_TAKEN := 0.6 # the player is shoved less than enemies are
 
-var _knockback := Vector2.ZERO
+var items: Array = []
 
-
+const SYNERGY_DESCS := {
+	"plasma": "Chain bolts also ignite what they arc to",
+	"glocial": "Slash waves chill hard on contact",
+	"cyclone": "Whirlwind heavies throw slash waves outward",
+	"harvest": "Execute threshold greatly increased",
+}
 
 func _ready() -> void:
 	_last_good_pos = global_position
@@ -39,16 +65,16 @@ func _ready() -> void:
 	GameManager.register_player(self)
 
 func _physics_process(delta: float) -> void:
-	if delta <= 0.0 or Engine.time_scale <= 0.0:
+	if get_tree().paused:
 		return
-	_handle_attack_input()
 	_update_aim()
+	_handle_attack_input()
 	_update_dash(delta)
 	_update_body_juice(delta, _get_move_input().length() > 0.1)
 	if _is_dashing:
 		velocity = _dash_dir * dash_speed
 	else:
-		velocity = _get_move_input() * move_speed * weapon.get_move_factor() + _knockback
+		velocity = _get_move_input() * move_speed * move_speed_mult * weapon.get_move_factor() + _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
 		
 	if not _finite(velocity):
@@ -139,3 +165,82 @@ func lunge(dir: Vector2, force: float) -> void:
 	if _is_dashing or dir.length() < 0.01:
 		return
 	_knockback = dir.normalized() * force
+
+func has_item(id: String) -> bool:
+	for it in items:
+		# get("id", "") rather than ["id"], so a def with no id can't crash it.
+		if it.get("id", "") == id:
+			return true
+	return false
+
+func apply_upgrade(def: Dictionary) -> void:
+	#Pull the callable out of the def and call it with self, so the upgrade gets the player. Then record the def and tell everyone.
+	var fn: Callable = def["apply"]
+	fn.call(self)
+	items.append(def)
+	_resolve_synorgies()
+	add_corruption(float(def.get("corruption", 0)))
+
+func on_stats_changed() -> void:
+	hurtbox.damage_multiplier = _corruption_taken_mult() * glass_taken_mult
+	stats_changed.emit()
+
+func add_corruption(amount: float) -> void:
+	# Clamped to zero max: can't overflow, can't go negative. The clamp is also what lets a negative amount work later.
+	corruption = clampf(corruption + amount, 0.0, max_corruption)
+	corruption_changed.emit(corruption, max_corruption)
+	# The damage multipliers read corruption soon, so they re-run every time it moves
+	var tier := get_corruption_tier()
+	if tier != _last_tier:
+		_last_tier = tier
+		_on_tier_changed(tier)
+	on_stats_changed()
+
+func get_corruption_tier() -> String:
+	# Less- than checks from the bottom up: each elif only runs if the one above missed.
+	if corruption < 25.0:
+		return "Stable"
+	elif corruption < 50.0:
+		return "Tainted"
+	elif corruption < 75.0:
+		return "Hell"
+	# The fall-throught: 75 and up is Overloaded with no check at all.
+	return "Abisce"
+
+func _corruption_damage_mult() -> float:
+	# Top down with >=, so the highest band ou've reached wins. 5%, 12%, 22% more damage.
+	if corruption >= 75.0:   return 1.22
+	elif corruption >= 50.0: return 1.12
+	elif corruption >= 25.0: return 1.05
+	return 1.0
+
+func _corruption_taken_mult() -> float:
+	# Same shape, bigger number: 0%, 18%, 40% more damage taken. You always lose more than you gain, and that gap is on purpose.
+	if corruption >= 75.0:   return 1.4
+	elif corruption >= 50.0: return 1.18
+	elif corruption >= 25.0: return 1.06
+	return 1.0
+
+func get_outgoing_damage_mult() -> float:
+	# The one public function: corruption's multiplier times Glass Blade's. The weapon is about to read this.
+	return _corruption_damage_mult() * glass_damage_mult
+
+func _on_tier_changed(tier: String) -> void:
+	GameManager.shake_camera(0.25)
+	AudioManger.play("telegraph", -2.0, 0.7)    # -2 dB, lower pitch
+	# Into current_scene, not under the player, so the label stays where it was born while you move on.
+	var world := get_tree().current_scene
+	# A violet ring out to 60 px over half a second, a burst of 2, the tier name in capitals rising off the player.
+	Juice.ring(world, global_position, Color(0.6, 0.1, 0.7, 0.9), 60.0, 0.5, 3.0)
+	Juice.impact(world, global_position, Color(0.5, 0.1, 0.6), 22, 1.8)
+	Juice.floating_text(world, global_position, tier.to_upper(), Color(0.85, 0.4, 1.0), 18)
+
+func _resolve_synorgies() -> void:
+	syn_plasme  = has_item("ember_brand") and has_item("storm_coil")
+	syn_glocial = has_item("echo_blade") and has_item("frost_bite")
+	syn_cyclone = has_item("echo_blade") and has_item("whirlwind")
+	syn_harvest = has_item("reapers_mark") and has_item("ember_brand")
+
+func get_execute_threshold() -> float:
+	# x1.6 with harvest on, x1 without, then clamped at 0.75: even the synergy can't execute something with three quarters of its health left.
+	return clampf(execute_threshold * (1.6 if syn_harvest else 1.0), 0.0, 0.75)

@@ -11,13 +11,13 @@ func _ready() -> void:
 	# One dictionary per upgrade, five fields each. "apply" is the function itself, not a string with its name in it: no lookup table, no match.
 	_defs = [
 		{"id": "sharpened", "title": "Sharpened Edge", "rarity": "common",
-			"desc": "+8 quick slash damage", "corruption": 35, "apply": _apply_sharpened},
+			"desc": "+8 quick slash damage", "corruption": 5, "apply": _apply_sharpened},
 		{"id": "heavy_soul", "title": "Heavy Soul", "rarity": "common", 
-			"desc": "+12 heavy attack damage", "corruption": 58, "apply": _apply_heavy_soul},
+			"desc": "+12 heavy attack damage", "corruption": 8, "apply": _apply_heavy_soul},
 		{"id": "bulwark", "title": "Bulwark", "rarity": "common",
-			"desc": "+25 max HP (and heal 25)", "corruption": 78, "apply": _apply_bulwark},
+			"desc": "+25 max HP (and heal 25)", "corruption": 8, "apply": _apply_bulwark},
 		{"id": "swift_boots", "title": "Swift Boots", "rarity": "common",
-			"desc": "+12% movement speed", "corruption": 86, "apply": _apply_swift_boots},
+			"desc": "+12% movement speed", "corruption": 6, "apply": _apply_swift_boots},
 		{"id": "rapid_edge", "title": "Rapid Edge", "rarity": "common",
 			"desc": "-20% attack cooldowns", "corruption": 10, "apply": _apply_rapid_edge},
 		{"id": "glass_blade", "title": "Glass Blade", "rarity": "cursed",
@@ -26,6 +26,20 @@ func _ready() -> void:
 			"desc": "Purge 100 corruption from your weapon", "corrution": -100, "apply": _apply_saint},
 		{"id": "cleansing_ligh", "title": "Cleansing Light", "rarity": "common",
 			"desc": "Purge 25 corruption from your weapon", "corrution": -25, "apply": _apply_noop},
+		{"id": "ember_brand", "title": "Ember Brand", "rarity": "rare",
+			"desc": "Hits set enemies on fire (+6 burn/sec)", "corruption": 12, "apply": _apply_ember},
+		{"id": "frost_bite", "title": "Frost Bite", "rarity": "rare",
+			"desc": "Hits chill enemies, slowing them 30%", "corruption": 10, "apply": _apply_frost},
+		{"id": "storm_coil", "title": "Storm Coil", "rarity": "rare",
+			"desc": "Hits arc lightning to a nearby enemy", "corruption": 14, "apply": _apply_storm},
+		{"id": "reapers_mark", "title": "Reaper's Mark", "rarity": "cursed",
+			"desc": "Execute enemies below 14% HP", "corruption": 16, "apply": _apply_reaper},
+		{"id": "echo_blade", "title": "Echo Blade", "rarity": "rare", "unique": true,
+			"desc": "Every swing throws a slash wave (ranged!)", "corruption": 14, "apply": _apply_echo},
+		{"id": "whirlwind", "title": "Maelstrom", "rarity": "cursed", "unique": true,
+			"desc": "Heavy attack becomes a 360^0 whirlwind", "corruption": 18, "apply": _apply_whirlwind},
+		{"id": "twin_strike", "title": "Twin Fang Curse", "rarity": "rare", "unique": true,
+			"desc": "Every melee hit adds a second strike for 50% damage", "cooruption": 16, "apply": _apply_twin},
 	]
 
 func _apply_sharpened(p: PlayerController) -> void:
@@ -53,6 +67,18 @@ func _player_corruption() -> float:
 	var p := GameManager.player
 	return p.corruption if p != null else 0.0
 
+func _apply_ember(p: PlayerController) -> void:
+	p.burn_dps += 6.0
+
+func _apply_frost(p: PlayerController) -> void:
+	p.chill_factor = clampf(p.chill_factor + 0.3, 0.0, 0.85)
+
+func _apply_storm(p: PlayerController) -> void:
+	p.chain_count = mini(p.chain_count + 1, 8)
+
+func _apply_reaper(p: PlayerController) -> void:
+	p.execute_threshold = minf(p.execute_threshold + 0.14, 0.5)
+
 func _apply_glass(p: PlayerController) -> void:
 	# Multiply rather than set: a second copy stacks on the first instead of overwriting.
 	p.glass_damage_mult *= 1.25
@@ -60,6 +86,15 @@ func _apply_glass(p: PlayerController) -> void:
 
 func _apply_rapid_edge(p: PlayerController) -> void:
 	p.attack_cooldown_mult *= 0.8
+
+func _apply_echo(p: PlayerController) -> void:
+	p.echo_level += 1
+
+func _apply_whirlwind(p: PlayerController) -> void:
+	p.twin_strike = true
+
+func _apply_twin(p: PlayerController) -> void:
+	p.twin_strike = true
 
 func get_choices(count: int) -> Array:
 	var owned: Array = _owned_unique_ids()
